@@ -1,0 +1,61 @@
+@startuml
+title RapidAssist System - Service Provider Use Case Diagram
+
+left to right direction
+skinparam backgroundColor #F7F9FC
+skinparam shadowing true
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #314A67
+  FontColor #172033
+}
+
+actor "Service Provider" as Provider
+
+rectangle "RapidAssist System" {
+  package "Account & Verification" {
+    usecase "Register as Provider" as Register
+    usecase "Login" as Login
+    usecase "View Verification\nStatus" as VerificationStatus
+    usecase "Submit Verification\nDocuments" as Documents
+  }
+
+  package "Availability & Requests" {
+    usecase "Go Online/Offline" as Availability
+    usecase "Update Current\nLocation" as Location
+    usecase "View Open\nRequests" as OpenRequests
+    usecase "Accept Service\nRequest" as Accept
+  }
+
+  package "Job Communication" {
+    usecase "Request Extra Work\nApproval" as ExtraWork
+    usecase "Update Job Status" as JobStatus
+    usecase "Chat with Customer" as Chat
+  }
+
+  package "Records" {
+    usecase "View Service History" as History
+    usecase "View Earnings" as Earnings
+  }
+}
+
+Provider --> Register
+Provider --> Login
+Provider --> VerificationStatus
+Provider --> Documents
+Provider --> Availability
+Provider --> OpenRequests
+Provider --> Accept
+Provider --> History
+Provider --> Earnings
+
+Availability ..> Location : <<include>>
+OpenRequests ..> Accept : <<include>>
+Accept ..> Chat : <<include>>
+Accept ..> JobStatus : <<include>>
+ExtraWork ..> JobStatus : <<extend>>
+Register ..> Documents : <<include>>
+
+@enduml

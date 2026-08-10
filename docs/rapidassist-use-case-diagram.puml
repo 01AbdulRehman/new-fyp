@@ -1,0 +1,55 @@
+@startuml
+title RapidAssist System - Customer Use Case Diagram
+
+left to right direction
+skinparam backgroundColor #F7F9FC
+skinparam shadowing true
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #314A67
+  FontColor #172033
+}
+
+actor "Customer/User" as Customer
+
+rectangle "RapidAssist System" {
+  package "Account" {
+    usecase "Register Account" as Register
+    usecase "Login" as Login
+    usecase "Logout" as Logout
+  }
+
+  package "Request Flow" {
+    usecase "Create Service\nRequest" as CreateRequest
+    usecase "Track Request\nStatus" as TrackStatus
+    usecase "Approve Extra Work" as ApproveExtra
+  }
+
+  package "Provider Interaction" {
+    usecase "View Nearby\nProviders" as NearbyProviders
+    usecase "Chat with Provider" as Chat
+  }
+
+  package "Completion" {
+    usecase "Complete Service" as Complete
+    usecase "Submit Rating\nand Review" as Rating
+  }
+}
+
+Customer --> Register
+Customer --> Login
+Customer --> CreateRequest
+Customer --> TrackStatus
+Customer --> ApproveExtra
+Customer --> Rating
+Customer --> Logout
+
+CreateRequest ..> NearbyProviders : <<include>>
+TrackStatus ..> Chat : <<include>>
+Chat ..> Complete : <<include>>
+ApproveExtra ..> Complete : <<extend>>
+Rating ..> Complete : <<extend>>
+
+@enduml

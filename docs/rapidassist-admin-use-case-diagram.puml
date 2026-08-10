@@ -1,0 +1,54 @@
+@startuml
+title RapidAssist System - Admin Use Case Diagram
+
+left to right direction
+skinparam backgroundColor #F7F9FC
+skinparam shadowing true
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #314A67
+  FontColor #172033
+}
+
+actor "Admin" as Admin
+
+rectangle "RapidAssist System" {
+  package "Admin Access" {
+    usecase "Admin Login" as Login
+    usecase "View Dashboard" as Dashboard
+    usecase "Logout" as Logout
+  }
+
+  package "Monitoring" {
+    usecase "View Provider List" as ProviderList
+    usecase "Monitor Service\nRequests" as MonitorRequests
+  }
+
+  package "Provider Review" {
+    usecase "Review Provider\nDocuments" as ReviewDocuments
+  }
+
+  package "Verification Actions" {
+    usecase "Approve Provider" as Approve
+    usecase "Reject Provider" as Reject
+    usecase "Mark as Pending" as Pending
+  }
+}
+
+Admin --> Login
+Admin --> Dashboard
+Admin --> Logout
+Admin --> ProviderList
+Admin --> MonitorRequests
+Admin --> ReviewDocuments
+
+Dashboard ..> ProviderList : <<include>>
+Dashboard ..> MonitorRequests : <<include>>
+ProviderList ..> ReviewDocuments : <<include>>
+ReviewDocuments ..> Approve : <<include>>
+ReviewDocuments ..> Reject : <<include>>
+ReviewDocuments ..> Pending : <<include>>
+
+@enduml

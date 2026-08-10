@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">RapidAssist Customer Use Case Diagram</title>
+  <desc id="desc">A cleaned-up UML use case diagram for the RapidAssist system showing the customer actor, account actions, request actions, provider interaction, and service completion relationships.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#263238"/>
+    </marker>
+    <marker id="arrowMuted" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667085"/>
+    </marker>
+    <filter id="softShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .page { fill: #f7f9fc; }
+      .boundary { fill: #ffffff; stroke: #1f2937; stroke-width: 2.5; }
+      .boundary-title { font: 700 26px Arial, Helvetica, sans-serif; fill: #172033; }
+      .section-title { font: 700 15px Arial, Helvetica, sans-serif; fill: #475467; letter-spacing: 1.5px; }
+      .label { font: 600 17px Arial, Helvetica, sans-serif; fill: #172033; }
+      .small-label { font: 600 14px Arial, Helvetica, sans-serif; fill: #475467; }
+      .actor-label { font: 700 20px Arial, Helvetica, sans-serif; fill: #172033; }
+      .actor-subtitle { font: 500 14px Arial, Helvetica, sans-serif; fill: #667085; }
+      .usecase { fill: #ffffff; stroke: #314a67; stroke-width: 2; filter: url(#softShadow); }
+      .usecase-account { fill: #eef7ff; stroke: #1f6fb2; }
+      .usecase-request { fill: #effaf4; stroke: #1d8750; }
+      .usecase-provider { fill: #fff6e8; stroke: #b86800; }
+      .usecase-complete { fill: #f5f0ff; stroke: #6840c6; }
+      .association { fill: none; stroke: #263238; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .relationship { fill: none; stroke: #667085; stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; marker-end: url(#arrowMuted); }
+      .relationship-label-box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.4; rx: 14; }
+      .relationship-label { font: 700 13px Arial, Helvetica, sans-serif; fill: #475467; }
+      .legend-card { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.5; filter: url(#softShadow); }
+      .legend-line { stroke: #263238; stroke-width: 2.2; }
+      .legend-dash { stroke: #667085; stroke-width: 2; stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+
+  <rect class="page" width="1280" height="820"/>
+
+  <rect x="230" y="58" width="975" height="682" rx="18" class="boundary"/>
+  <text x="717.5" y="102" text-anchor="middle" class="boundary-title">RapidAssist System</text>
+
+  <text x="310" y="150" class="section-title">ACCOUNT</text>
+  <text x="310" y="338" class="section-title">REQUEST FLOW</text>
+  <text x="748" y="150" class="section-title">PROVIDER INTERACTION</text>
+  <text x="748" y="472" class="section-title">COMPLETION</text>
+
+  <!-- Customer actor -->
+  <g transform="translate(102 324)">
+    <circle cx="42" cy="0" r="21" fill="#ffffff" stroke="#172033" stroke-width="2.5"/>
+    <path d="M42 21 L42 100" fill="none" stroke="#172033" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M0 54 H84" fill="none" stroke="#172033" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M42 100 L10 158" fill="none" stroke="#172033" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M42 100 L74 158" fill="none" stroke="#172033" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="42" y="198" text-anchor="middle" class="actor-label">Customer/User</text>
+    <text x="42" y="220" text-anchor="middle" class="actor-subtitle">Mobile app user</text>
+  </g>
+
+  <!-- Use cases: account -->
+  <ellipse cx="448" cy="184" rx="126" ry="38" class="usecase usecase-account"/>
+  <text x="448" y="190" text-anchor="middle" class="label">Register Account</text>
+
+  <ellipse cx="448" cy="282" rx="92" ry="36" class="usecase usecase-account"/>
+  <text x="448" y="288" text-anchor="middle" class="label">Login</text>
+
+  <ellipse cx="448" cy="650" rx="92" ry="36" class="usecase usecase-account"/>
+  <text x="448" y="656" text-anchor="middle" class="label">Logout</text>
+
+  <!-- Use cases: request flow -->
+  <ellipse cx="486" cy="380" rx="150" ry="42" class="usecase usecase-request"/>
+  <text x="486" y="376" text-anchor="middle" class="label">Create Service</text>
+  <text x="486" y="398" text-anchor="middle" class="label">Request</text>
+
+  <ellipse cx="486" cy="496" rx="150" ry="42" class="usecase usecase-request"/>
+  <text x="486" y="492" text-anchor="middle" class="label">Track Request</text>
+  <text x="486" y="514" text-anchor="middle" class="label">Status</text>
+
+  <ellipse cx="486" cy="584" rx="142" ry="38" class="usecase usecase-request"/>
+  <text x="486" y="590" text-anchor="middle" class="label">Approve Extra Work</text>
+
+  <!-- Use cases: provider interaction -->
+  <ellipse cx="910" cy="292" rx="154" ry="42" class="usecase usecase-provider"/>
+  <text x="910" y="288" text-anchor="middle" class="label">View Nearby</text>
+  <text x="910" y="310" text-anchor="middle" class="label">Providers</text>
+
+  <ellipse cx="910" cy="402" rx="136" ry="38" class="usecase usecase-provider"/>
+  <text x="910" y="408" text-anchor="middle" class="label">Chat with Provider</text>
+
+  <!-- Use cases: completion -->
+  <ellipse cx="910" cy="522" rx="132" ry="38" class="usecase usecase-complete"/>
+  <text x="910" y="528" text-anchor="middle" class="label">Complete Service</text>
+
+  <ellipse cx="910" cy="622" rx="156" ry="42" class="usecase usecase-complete"/>
+  <text x="910" y="618" text-anchor="middle" class="label">Submit Rating</text>
+  <text x="910" y="640" text-anchor="middle" class="label">and Review</text>
+
+  <!-- Actor associations -->
+  <path d="M186 376 C238 270, 292 204, 323 188" class="association"/>
+  <path d="M186 378 C252 322, 315 292, 356 284" class="association"/>
+  <path d="M186 386 C248 382, 288 381, 336 380" class="association"/>
+  <path d="M186 406 C256 456, 306 488, 336 496" class="association"/>
+  <path d="M186 428 C268 526, 326 571, 345 578" class="association"/>
+  <path d="M186 454 C286 610, 350 645, 356 649" class="association"/>
+  <path d="M186 416 C315 700, 725 704, 776 634" class="association"/>
+
+  <!-- Include / extend relationships -->
+  <path d="M625 366 C692 340, 732 320, 762 306" class="relationship"/>
+  <rect x="664" y="320" width="94" height="28" class="relationship-label-box"/>
+  <text x="711" y="339" text-anchor="middle" class="relationship-label">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M633 486 C704 459, 752 431, 784 414" class="relationship"/>
+  <rect x="674" y="436" width="94" height="28" class="relationship-label-box"/>
+  <text x="721" y="455" text-anchor="middle" class="relationship-label">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M623 576 C713 558, 750 539, 780 528" class="relationship"/>
+  <rect x="675" y="540" width="94" height="28" class="relationship-label-box"/>
+  <text x="722" y="559" text-anchor="middle" class="relationship-label">&lt;&lt;extend&gt;&gt;</text>
+
+  <path d="M910 584 C910 570, 910 555, 910 561" class="relationship"/>
+  <rect x="862" y="554" width="96" height="28" class="relationship-label-box"/>
+  <text x="910" y="573" text-anchor="middle" class="relationship-label">&lt;&lt;extend&gt;&gt;</text>
+
+  <path d="M910 440 C910 459, 910 471, 910 484" class="relationship"/>
+  <rect x="862" y="450" width="96" height="28" class="relationship-label-box"/>
+  <text x="910" y="469" text-anchor="middle" class="relationship-label">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Legend -->
+  <g transform="translate(294 758)">
+    <rect x="0" y="0" width="592" height="42" rx="12" class="legend-card"/>
+    <line x1="26" y1="21" x2="86" y2="21" class="legend-line"/>
+    <text x="104" y="26" class="small-label">Customer association</text>
+    <line x1="302" y1="21" x2="362" y2="21" class="legend-dash" marker-end="url(#arrowMuted)"/>
+    <text x="380" y="26" class="small-label">Include / extend relationship</text>
+  </g>
+</svg>

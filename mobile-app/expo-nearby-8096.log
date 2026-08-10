@@ -1,0 +1,7 @@
+
+> mobile-app@1.0.0 start
+> expo start --lan --port 8096 -c
+
+Starting project at D:\fyp-project\rapidassist\mobile-app
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
